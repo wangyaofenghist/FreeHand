@@ -37,27 +37,26 @@ def doing(event: dict[str, Any], was: dict[str, Any] | None) -> dict[str, Any] |
     """What a turn is at after *event*: thinking, writing, running a command (its first line) or another tool,
     retrying, compacting; None once it ended. Events that say nothing new keep *was*.
 
-    *label* is the description of the turn's latest step, kept while the model thinks between steps, as the
-    conversation's own live line keeps it: what Activity shows, so it says what the conversation says."""
+    Keep a manual retry visible until the first response event, not just until the request starts."""
     kind = event.get("type")
-    label = {"label": was["label"]} if was and was.get("label") else {}
+    if kind == "model_call" and was and was["kind"] == "retrying":
+        return was
     if kind in ("model_call", "reasoning", "tool_end", "retry_end"):
-        return was if kind == "reasoning" and was and was["kind"] == "thinking" else {"kind": "thinking", **label}
+        return was if was and was["kind"] == "thinking" else {"kind": "thinking"}
     if kind == "text":
-        return was if was and was["kind"] == "writing" else {"kind": "writing", **label}
+        return was if was and was["kind"] == "writing" else {"kind": "writing"}
     if kind == "tool_start":
         args = event.get("args") if isinstance(event.get("args"), dict) else {}
         description = args.get("description")
         description = " ".join(description.split())[:120] if isinstance(description, str) else ""
         line = description or next((ln.strip() for ln in str(args.get("command") or "").splitlines() if ln.strip()), "")
-        if description:
-            label = {"label": description}
+        label = {"label": description} if description else {}
         return ({"kind": "command", "text": line[:160], **label} if event.get("name") == "bash"
                 else {"kind": "tool", "text": str(event.get("name") or ""), **label})
-    if kind == "retry":
-        return {"kind": "retrying", **label}
+    if kind in ("turn_resume", "retry"):
+        return {"kind": "retrying"}
     if kind == "compaction_start":
-        return {"kind": "compacting", **label}
+        return {"kind": "compacting"}
     if kind in ("turn_end", "idle", "interrupt"):
         return None
     return was
@@ -321,6 +320,7 @@ class Controller:
         self.worker: threading.Thread | None = None
         self.queued: list[str] = []
         self.waiting: list[dict[str, Any]] = []
+        self._chat_effort: str | None = None  # while a queued turn uses its own level
         self.deferred: list[tuple[str, list[tuple[str, bytes]]]] = []
         self.shell_proc: list[Any] | None = None       # the `!command` running, for Esc to stop
         self.shell_cancel: threading.Event | None = None
@@ -346,7 +346,7 @@ class Controller:
         self.elsewhere = self.locked_elsewhere()
         self.elsewhere_since: float | None = None
         self.journal_size = self._journal_size()          # how much of the journal this process has accounted for
-        self.closed = False
+        self._closed = threading.Event()
         self.mcp_names: list[str] | None = None
         self.mcp_refresh: str | None = None
         self.suggestions = Suggestions(self.dir / ".state" / "suggestion.json", self.publish_suggestion)
@@ -390,6 +390,17 @@ class Controller:
             if kind == "returned":
                 event["return_id"] = uuid.uuid4().hex
                 self.pending_returns[event["return_id"]] = event
+            elif kind == "turn_end" and event.get("status") == "interrupted" and event.get("give_back"):
+                # Keep stopped follow-ups until a tab saves them, so switching chats mid-Stop cannot lose them.
+                return_id = uuid.uuid4().hex
+                event["return_id"] = return_id
+                self.pending_returns[return_id] = {
+                    "type": "returned",
+                    "texts": list(event["give_back"]),
+                    "images": list(event.get("returned_images") or []),
+                    "return_id": return_id,
+                    "seq": self.seq,
+                }
             self.buffer.append(event)
             listeners = list(self.listeners)
         for listener in listeners:
@@ -450,13 +461,17 @@ class Controller:
         info = session.info(self.dir)
         with self.lock:
             queued, waiting = list(self.queued), list(self.waiting)
+            effort = self._chat_effort or cfg.get("reasoning_effort")
+            resuming = bool(self.doing and self.doing["kind"] == "retrying")
         return {"id": self.dir.name, "title": info.get("title") or "", "cwd": str(self.cwd), "busy": self.busy,
                 "project": session.project_path(info), "stopping": self.stopping,
                 "retry": self.retry, "transport_notice": self.transport_notice,
+                "resuming": resuming,
                 "elsewhere": bool(self.elsewhere and not self.busy),
                 "pinned": bool(info.get("pinned")), "archived": bool(info.get("archived")),
                 "image_max_bytes": attachments.budget(cfg),
-                "model": cfg.get("model"), "reasoning_effort": cfg.get("reasoning_effort"),
+                "model": cfg.get("model"), "reasoning_effort": effort,
+                "turn_effort": cfg.get("reasoning_effort"),     # a queued message's own level while it runs
                 "efforts": session.model_efforts(cfg, self.pending.get("model") or cfg.get("model")),
                 "compaction": cfg.get("compaction"), "progress_updates": cfg.get("progress_updates") is True,
                 "request_user_input": cfg.get("request_user_input", True) is True,
@@ -573,12 +588,28 @@ class Controller:
         """What this process wrote to the journal is not another's work."""
         self.journal_size = self._journal_size()
 
+    @property
+    def closed(self) -> bool:
+        return self._closed.is_set()
+
+    @closed.setter
+    def closed(self, value: bool) -> None:
+        if value:
+            self._closed.set()  # wake the watcher now, even when many histories are opened in one polling interval
+        else:
+            self._closed.clear()
+
+    def can_evict(self) -> bool:
+        """Under the controller lock: don't lose state that cannot be rebuilt from disk."""
+        return not (self.busy or self.elsewhere or self.listeners or self.pending_returns or self._file_reverts
+                    or self.questions.pending or (self._last_snap and not self._last_snap.is_set())
+                    or self.suggestions.saved.get("status") == "pending")
+
     def watch(self) -> None:
         """Follow another process's turn: when the journal grows while nothing runs here, the page gets the session
         again as it now is ("external"), with whether that turn still runs; once it ends, this agent takes up its
         transcript, so the next message here goes on from it."""
-        while not self.closed:
-            time.sleep(WATCH_EVERY_S)
+        while not self._closed.wait(WATCH_EVERY_S):
             if self.busy:
                 continue
             size = self._journal_size()
@@ -614,7 +645,8 @@ class Controller:
                 self._reply_start = start
             self.emit({"type": "model_call", "turn": data.get("turn")})
         elif kind == "stream":
-            if self.retry:
+            current = self.doing
+            if self.retry or (current and current["kind"] == "retrying"):
                 self.emit({"type": "retry_end"})
             event, d = data["event"], data["data"]
             if event == "response.output_text.delta":
@@ -726,8 +758,17 @@ class Controller:
                 attachments = [{"name": name, "picture": export.store_image(self.dir / ".state" / "queue", data).name}
                                for name, data in images or []]
                 self.queued.append(text)
-                self.waiting.append({"id": uuid.uuid4().hex, "text": text, "mode": mode, "images": attachments})
+                entry = {"id": uuid.uuid4().hex, "text": text, "mode": mode, "images": attachments}
+                self.waiting.append(entry)
                 if mode == "queue":
+                    cfg = self.agent.cfg
+                    entry["model"] = self.pending.get("model") or cfg.get("model")
+                    entry["connection"] = self.pending.get("connection") or cfg.get("connection_id") or "current"
+                    offered = session.model_efforts(cfg, entry["model"])
+                    if offered:
+                        entry["efforts"] = offered
+                        effort = self.pending.get("reasoning_effort") or self._chat_effort or cfg["reasoning_effort"]
+                        entry["reasoning_effort"] = session.fit_effort(effort, offered)
                     self.deferred.append((text, list(images or [])))
                 else:
                     self.agent.queue_message(text, [p for p in parts if p])
@@ -761,6 +802,19 @@ class Controller:
         if entry is not None and text in self.queued:
             self.queued.remove(text)
         return entry
+
+    def set_queue_effort(self, queue_id: str, effort: str) -> None:
+        with self.lock:
+            for i, entry in enumerate(self.waiting):
+                if entry["id"] != queue_id or entry["mode"] != "queue":
+                    continue
+                if effort not in session.model_efforts(self.agent.cfg, entry.get("model")):
+                    raise ControlError("Choose a reasoning effort supported by this model.")
+                # Earlier queue snapshots may still be in the event replay buffer.
+                self.waiting[i] = {**entry, "reasoning_effort": effort}
+                self.emit({"type": "queue_changed", "state": self.state()})
+                return
+            raise ControlError("This message is no longer waiting for a separate turn.")
 
     def unqueue(self, text: str, queue_id: str = "") -> None:
         """An ID identifies a particular follow-up even when several have identical text."""
@@ -813,14 +867,18 @@ class Controller:
         finished = False
         try:
             message: str | Resume | None = text
+            effort = None
             while message:
-                if not self.turn(message, images):
+                if not self._turn_with_effort(message, images, effort):
                     break
                 with self.lock:
+                    if self.stopping:
+                        break                        # Stop came while the finished turn's file changes were compared
                     # Apply the choice before taking a follow-up so a failed switch can return it unsent.
-                    changed = bool(self.pending)
+                    own = self._next_model()
+                    changed = bool(self.pending or own)
                     if changed:
-                        problem = self.apply_pending()
+                        problem = self._borrow_model(*own) if own else self.apply_pending()
                         if problem:
                             finished = True
                             self._finish_work(problem)
@@ -836,6 +894,7 @@ class Controller:
                         parts = [p for p in parts if p]
                     if message:
                         entry = self.forget_waiting(message, mode)
+                        effort = entry.get("reasoning_effort") if entry else None
                         if changed:
                             self.emit({"type": "queue_changed", "state": self.state()})
                         self.emit({"type": "user", "text": message, "images": len(images),
@@ -850,6 +909,53 @@ class Controller:
             if not finished:
                 with self.lock:
                     self._finish_work()
+
+    def _next_model(self) -> tuple[str, str] | None:
+        """The model and connection of the queued message up next, when the chat's latest choice is another."""
+        if not self.deferred or any(e["mode"] == "steer" for e in self.waiting):
+            return None
+        entry = next((e for e in self.waiting if e["mode"] == "queue"), None)
+        if not entry or not entry.get("model"):
+            return None
+        cfg = self.agent.cfg
+        chosen = (self.pending.get("model") or cfg.get("model"),
+                  self.pending.get("connection") or cfg.get("connection_id") or "current")
+        own = (entry["model"], entry["connection"])
+        return own if own != chosen else None
+
+    def _borrow_model(self, model: str, connection: str) -> str | None:
+        """Run the next queued message on its own model. The chat's choice stays pending until the queue is done."""
+        cfg = self.agent.cfg
+        here = cfg.get("connection_id") or "current"
+        self.pending.setdefault("model", cfg.get("model"))
+        self.pending.setdefault("connection", here)       # a choice without one meant the connection in use then
+        if cfg.get("reasoning_effort"):
+            self.pending.setdefault("reasoning_effort", cfg["reasoning_effort"])
+        if (model, connection) == (cfg.get("model"), here):
+            return None
+        try:
+            self.configure("model", model, connection, between_turns=True, remember=False)
+        except ControlError as exc:
+            self.apply_pending()                         # the message comes back; the chat keeps its own choice
+            return str(exc)
+        return None
+
+    def _turn_with_effort(self, message: str | Resume, images: list[tuple[str, bytes]], effort: str | None) -> bool:
+        # A queued choice belongs to the whole turn, not to the session or messages queued while it runs.
+        cfg = self.agent.cfg
+        offered = session.model_efforts(cfg) if effort else []
+        level = session.fit_effort(effort, offered) if offered else None
+        if not level or level == cfg["reasoning_effort"]:
+            return self.turn(message, images)
+        with self.lock:
+            self._chat_effort = cfg["reasoning_effort"]
+            cfg["reasoning_effort"] = level
+        try:
+            return self.turn(message, images)
+        finally:
+            with self.lock:
+                cfg["reasoning_effort"] = self._chat_effort
+                self._chat_effort = None
 
     def _finish_work(self, problem: str | None = None) -> None:
         if self.tail:
@@ -1398,16 +1504,12 @@ class Controller:
         """An image the model shows in a reply (`![...](path)`): read for the page, but only an image (by its bytes),
         and only from the working directory, its Git worktrees, the session or the temp directories, so a reply
         cannot put an unrelated file of the machine on the page."""
-        from freehand import workbench
         from freehand.runtime.agent import image_mime
-        from freehand.server import ApiError
-        workdir = Path(self.agent.cfg.get("workdir") or self.cwd).expanduser().resolve()
-        path = Path(raw.removeprefix("file://")).expanduser()
-        path = (path if path.is_absolute() else workdir / path).resolve()
-        roots = {workdir.resolve(), self.dir.resolve(), Path(tempfile.gettempdir()).resolve(), Path("/tmp").resolve()}
-        if (not path.is_file() or (not any(path == r or r in path.parents for r in roots)
-                                  and not workbench.in_related_worktree(workdir, path))):
-            raise ApiError(404, "No such image here.")
+        from freehand.server import ApiError, resolve_reply_file
+        try:
+            path = resolve_reply_file(self, Path(raw.removeprefix("file://")).expanduser())
+        except (ApiError, OSError, RuntimeError, ValueError):
+            raise ApiError(404, "No such image here.") from None
         if path.stat().st_size > self.IMAGE_FILE_MAX:
             raise ApiError(413, "The image is too large to show.")
         data = path.read_bytes()
@@ -1442,7 +1544,8 @@ class Controller:
         connections.write_session_route(self.dir / "config.json", changes, removed)
         self.mine()                                  # the move is journaled
 
-    def configure(self, key: str, value: Any, connection: Any = None, *, between_turns: bool = False) -> None:
+    def configure(self, key: str, value: Any, connection: Any = None, *, between_turns: bool = False,
+                  remember: bool = True) -> None:
         """The model or the reasoning effort of this session (and, like /model, of new ones). Chosen while the model
         works, it is set when the turn is over: a turn does not change model halfway. A model of another saved
         *connection* moves this conversation there; the default for new conversations stays what it was."""
@@ -1497,6 +1600,8 @@ class Controller:
         session._atomic_write_json(self.dir / "config.json", cfg)
         self.agent.cfg.update(changes)
         self.mine()                                  # a switch of API is journaled
+        if not remember:
+            return
         if key in ("model", "reasoning_effort"):
             session.save_session_setting(self.agent.cfg, key, value)
         else:

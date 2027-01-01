@@ -66,6 +66,7 @@ export default {
   "$1 must be a JSON object.": "$1 deve essere un oggetto JSON.",
   "$1 of $2": "$1 di $2",
   "$1 of interface data · $2 terminals": "$1 di dati dell’interfaccia · Terminali: $2",
+  "$1 questions": "$1 domande",
   "$1 questions for you": "Domande per te: $1",
   "$1 removed": "$1 rimosso",
   ["$1 reports what is left of a plan only through the $2, which is not installed on this "
@@ -90,6 +91,7 @@ export default {
   "(next turn)": "(prossimo turno)",
   "(no title)": "(senza titolo)",
   "/ commands · @ files · ! your own shell": "/ comandi · @ file · ! la tua shell",
+  "1 question": "1 domanda",
   "1 question for you": "1 domanda per te",
   "7 days": "7 giorni",
   "A blank page? The server may refuse to be framed: open it in your browser.":
@@ -239,6 +241,25 @@ export default {
       + "authentication for a local server."]:
     "Sull’endpoint ufficiale di OpenAI, la modalità automatica dà la precedenza a ChatGPT. Per i "
       + "servizi compatibili usa una chiave API, per un server locale scegli Nessuna autenticazione.",
+  "Notify only": "Solo notifiche",
+  "Install on quit": "Installa all’uscita",
+  "Check for updates without downloading them.": "Cerca aggiornamenti senza scaricarli.",
+  "Freehand $1 downloaded": "Freehand $1 scaricato",
+  "Freehand $1 is available": "Freehand $1 è disponibile",
+  "Install and restart": "Installa e riavvia",
+  "Automatic updates are on. Freehand may save your work and restart, even in the background.":
+    "Aggiornamenti automatici attivi. Freehand può salvare il lavoro e riavviarsi anche in background.",
+  "Restarts after saving your work. In the foreground you have 30 seconds to postpone.":
+    "Si riavvia dopo aver salvato il lavoro. In primo piano hai 30 secondi per rimandare.",
+  "Only check when I ask.": "Controlla solo su richiesta.",
+  "Freehand $1 will restart in $2 s": "Riavvio per installare Freehand $1 tra $2 s",
+  "Later": "Più tardi",
+  "Waiting for work to finish. Freehand will retry automatically.": "Freehand riproverà al termine del lavoro.",
+  "Close integrated terminals to update without interrupting them.":
+    "Chiudi i terminali integrati per non interromperli durante l’aggiornamento.",
+  "Finish editing or save your drafts before restarting.": "Completa le modifiche o salva le bozze prima del riavvio.",
+  "Postponed for 6 hours. You can update now.": "Rinviato di 6 ore. Puoi aggiornare ora.",
+  "Could not install the update. Try again later.": "Installazione non riuscita. Riprova più tardi.",
   "Automatic updates": "Aggiornamenti automatici",
   "Available": "Disponibile",
   "Available models": "Modelli disponibili",
@@ -312,6 +333,8 @@ export default {
   "Close terminal…": "Chiudi terminale…",
   "Close the sidebar": "Chiudi la barra laterale",
   "Close this terminal": "Chiudi questo terminale",
+  "Closing the window hides Freehand in the tray. Quitting also stops the local service.":
+    "Chiudendo la finestra, Freehand resta nell’area di notifica. Uscendo, si arresta anche il servizio locale.",
   "Codex CLI was not installed.": "Codex CLI non è stato installato.",
   "Collapse queued message": "Comprimi messaggio in coda",
   "Comfortable": "Comoda",
@@ -386,6 +409,8 @@ export default {
   "Copy diagnostics": "Copia dati diagnostici",
   "Copy image": "Copia immagine",
   "Copy its path": "Copia il percorso",
+  "Link copied": "Link copiato",
+  "Copy link address": "Copia indirizzo link",
   "Copy path": "Copia percorso",
   "Copy reply": "Copia risposta",
   "Copy saved": "Copia salvata",
@@ -929,8 +954,6 @@ export default {
   "Ollama (local)": "Ollama (locale)",
   "On": "Attivato",
   "On $1": "Su $1",
-  "One loop, one bash tool, and a transcript the model edits itself.":
-    "Un solo ciclo, un solo strumento bash e una trascrizione che il modello modifica da sé.",
   "Only archived sessions": "Solo sessioni archiviate",
   "Only chosen": "Solo selezionati",
   "Only the $1 turned on below. The service is not asked.":
@@ -1050,6 +1073,7 @@ export default {
   "Quick switcher": "Cambio rapido",
   "Quick switcher results": "Risultati del selettore rapido",
   "Quiet": "Silenzioso",
+  "Quit Freehand completely": "Chiudi completamente Freehand",
   "Ran $1 command": "Eseguito $1 comando",
   "Ran $1 commands": "Comandi eseguiti: $1",
   "Read only · $1": "Sola lettura · $1",
@@ -1404,6 +1428,7 @@ export default {
     "Tema, caratteri e spaziatura. Il tema si applica a tutte le finestre.",
   "There is no session yet": "Non ci sono ancora sessioni",
   "Thinking": "Ragionamento",
+  "Thinking (status)": "Sta pensando",
   "This browser cannot show notifications.": "Questo browser non può mostrare notifiche.",
   "This connection lists no models.": "Questa connessione non elenca alcun modello.",
   "This conversation and new ones": "Questa conversazione e quelle nuove",
@@ -1586,6 +1611,7 @@ export default {
   "Wrap diff lines": "A capo automatico nelle righe del diff",
   "Wrap long lines": "A capo automatico per le righe lunghe",
   "Write a skill": "Scrivi una skill",
+  "Writing": "Sta scrivendo",
   "Writing a reply": "Risposta in preparazione",
   "Yes, I trust this folder": "Sì, considero attendibile questa cartella",
   "Yesterday": "Ieri",
@@ -1728,7 +1754,11 @@ export default {
   "Not a text file": "Non è un file di testo",
   "Could not read this file": "Impossibile leggere questo file",
   "This image could not be read back": "Impossibile rileggere questa immagine",
-  "take back": "ritira",
+  "Up next": "In arrivo",
+  "Show less": "Mostra meno",
+  "Collapse": "Comprimi",
+  "Take back": "Ritira",
+  "$1 more": "Altri $1",
   "Back to the question, before the model reads it": "Torna alla domanda prima che il modello la legga",
   "Back into the input, before the model reads it": "Riporta nel campo di immissione prima che il modello lo legga",
   "Write a command after ! to run it in your shell (!! keeps its output from the model).":

@@ -65,6 +65,7 @@ export default {
   "$1 must be a JSON object.": "$1 phải là một đối tượng JSON.",
   "$1 of $2": "$1 trên $2",
   "$1 of interface data · $2 terminals": "$1 dữ liệu giao diện · $2 thiết bị đầu cuối",
+  "$1 questions": "$1 câu hỏi",
   "$1 questions for you": "$1 câu hỏi dành cho bạn",
   "$1 removed": "Đã gỡ $1",
   ["$1 reports what is left of a plan only through the $2, which is not installed on this "
@@ -89,6 +90,7 @@ export default {
   "(next turn)": "(lượt tiếp theo)",
   "(no title)": "(không có tiêu đề)",
   "/ commands · @ files · ! your own shell": "/ lệnh · @ tệp · ! shell của bạn",
+  "1 question": "1 câu hỏi",
   "1 question for you": "Có 1 câu hỏi dành cho bạn",
   "7 days": "7 ngày",
   "A blank page? The server may refuse to be framed: open it in your browser.":
@@ -235,6 +237,26 @@ export default {
       + "authentication for a local server."]:
     "Chế độ tự động ưu tiên ChatGPT khi dùng điểm cuối của chính OpenAI. Dùng khóa API cho các dịch "
       + "vụ tương thích hoặc chọn không xác thực cho máy chủ cục bộ.",
+  "Notify only": "Chỉ thông báo",
+  "Install on quit": "Cài đặt khi thoát",
+  "Check for updates without downloading them.": "Kiểm tra bản cập nhật mà không tải xuống.",
+  "Freehand $1 downloaded": "Đã tải Freehand $1",
+  "Freehand $1 is available": "Đã có Freehand $1",
+  "Install and restart": "Cài đặt và khởi động lại",
+  "Automatic updates are on. Freehand may save your work and restart, even in the background.":
+    "Đã bật cập nhật tự động. Freehand có thể lưu công việc và khởi động lại ngay cả khi chạy nền.",
+  "Restarts after saving your work. In the foreground you have 30 seconds to postpone.":
+    "Khởi động lại sau khi lưu công việc. Khi cửa sổ ở phía trước, bạn có 30 giây để hoãn.",
+  "Only check when I ask.": "Chỉ kiểm tra khi tôi yêu cầu.",
+  "Freehand $1 will restart in $2 s": "Khởi động lại để cài Freehand $1 sau $2 giây",
+  "Later": "Để sau",
+  "Waiting for work to finish. Freehand will retry automatically.": "Freehand sẽ tự thử lại khi công việc hoàn tất.",
+  "Close integrated terminals to update without interrupting them.":
+    "Đóng các terminal tích hợp để không làm gián đoạn chúng khi cập nhật.",
+  "Finish editing or save your drafts before restarting.":
+    "Hoàn tất chỉnh sửa hoặc lưu bản nháp trước khi khởi động lại.",
+  "Postponed for 6 hours. You can update now.": "Đã hoãn 6 giờ. Bạn có thể cập nhật ngay.",
+  "Could not install the update. Try again later.": "Không cài được bản cập nhật. Hãy thử lại sau.",
   "Automatic updates": "Cập nhật tự động",
   "Available": "Có sẵn",
   "Available models": "Mô hình có sẵn",
@@ -305,6 +327,8 @@ export default {
   "Close terminal…": "Đóng thiết bị đầu cuối…",
   "Close the sidebar": "Đóng thanh bên",
   "Close this terminal": "Đóng thiết bị đầu cuối này",
+  "Closing the window hides Freehand in the tray. Quitting also stops the local service.":
+    "Khi đóng cửa sổ, Freehand vẫn chạy trong khay hệ thống. Khi thoát, dịch vụ cục bộ cũng dừng.",
   "Codex CLI was not installed.": "Codex CLI chưa được cài đặt.",
   "Collapse queued message": "Thu gọn tin nhắn đang chờ gửi",
   "Comfortable": "Thoáng",
@@ -378,6 +402,8 @@ export default {
   "Copy diagnostics": "Sao chép thông tin chẩn đoán",
   "Copy image": "Sao chép ảnh",
   "Copy its path": "Sao chép đường dẫn",
+  "Link copied": "Đã sao chép liên kết",
+  "Copy link address": "Sao chép địa chỉ liên kết",
   "Copy path": "Sao chép đường dẫn",
   "Copy reply": "Sao chép câu trả lời",
   "Copy saved": "Đã lưu bản sao",
@@ -905,8 +931,6 @@ export default {
   "Ollama (local)": "Ollama (cục bộ)",
   "On": "Bật",
   "On $1": "Trên $1",
-  "One loop, one bash tool, and a transcript the model edits itself.":
-    "Một vòng lặp, một công cụ bash và một bản ghi hội thoại do mô hình tự chỉnh sửa.",
   "Only archived sessions": "Chỉ các phiên đã lưu trữ",
   "Only chosen": "Chỉ các mục đã chọn",
   "Only the $1 turned on below. The service is not asked.": "Chỉ $1 mô hình được bật bên dưới. Không truy vấn dịch vụ.",
@@ -1021,6 +1045,7 @@ export default {
   "Quick switcher": "Chuyển nhanh",
   "Quick switcher results": "Kết quả trong công cụ chuyển nhanh",
   "Quiet": "Yên lặng",
+  "Quit Freehand completely": "Thoát hẳn Freehand",
   "Ran $1 command": "Đã chạy $1 lệnh",
   "Ran $1 commands": "Đã chạy $1 lệnh",
   "Read only · $1": "Chỉ đọc · $1",
@@ -1363,6 +1388,7 @@ export default {
     "Chủ đề, phông chữ và khoảng cách. Chủ đề áp dụng cho mọi cửa sổ.",
   "There is no session yet": "Chưa có phiên nào",
   "Thinking": "Đang suy nghĩ",
+  "Thinking (status)": "Đang suy nghĩ",
   "This browser cannot show notifications.": "Trình duyệt này không thể hiển thị thông báo.",
   "This connection lists no models.": "Kết nối này không liệt kê mô hình nào.",
   "This conversation and new ones": "Cuộc trò chuyện này và các cuộc trò chuyện mới",
@@ -1538,6 +1564,7 @@ export default {
   "Wrap diff lines": "Ngắt dòng trong bản diff",
   "Wrap long lines": "Ngắt dòng dài",
   "Write a skill": "Viết kỹ năng",
+  "Writing": "Đang viết",
   "Writing a reply": "Đang soạn phản hồi",
   "Yes, I trust this folder": "Có, tôi tin cậy thư mục này",
   "Yesterday": "Hôm qua",
@@ -1678,7 +1705,11 @@ export default {
   "Not a text file": "Không phải tệp văn bản",
   "Could not read this file": "Không thể đọc tệp này",
   "This image could not be read back": "Không thể đọc lại ảnh này",
-  "take back": "thu hồi",
+  "Up next": "Tiếp theo",
+  "Show less": "Hiện ít hơn",
+  "Collapse": "Thu gọn",
+  "Take back": "Thu hồi",
+  "$1 more": "Còn $1 nữa",
   "Back to the question, before the model reads it": "Quay lại câu hỏi trước khi mô hình đọc",
   "Back into the input, before the model reads it": "Đưa lại vào ô nhập trước khi mô hình đọc",
   "Write a command after ! to run it in your shell (!! keeps its output from the model).":

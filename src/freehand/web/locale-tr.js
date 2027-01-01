@@ -64,6 +64,7 @@ export default {
   "$1 must be a JSON object.": "$1 bir JSON nesnesi olmalıdır.",
   "$1 of $2": "$1 / $2",
   "$1 of interface data · $2 terminals": "$1 arayüz verisi · $2 terminal",
+  "$1 questions": "$1 soru",
   "$1 questions for you": "Size $1 soru var",
   "$1 removed": "$1 kaldırıldı",
   ["$1 reports what is left of a plan only through the $2, which is not installed on this "
@@ -87,6 +88,7 @@ export default {
   "(next turn)": "(sonraki tur)",
   "(no title)": "(başlıksız)",
   "/ commands · @ files · ! your own shell": "/ komutlar · @ dosyalar · ! kendi kabuğunuz",
+  "1 question": "1 soru",
   "1 question for you": "Sizin için 1 soru",
   "7 days": "7 gün",
   "A blank page? The server may refuse to be framed: open it in your browser.":
@@ -230,6 +232,27 @@ export default {
       + "authentication for a local server."]:
     "Otomatik mod, OpenAI’ın kendi uç noktasında ChatGPT’yi tercih eder. Uyumlu hizmetler için API "
       + "anahtarı kullanın. Yerel sunucular için kimlik doğrulamayı kapatın.",
+  "Notify only": "Yalnızca bildir",
+  "Install on quit": "Çıkışta yükle",
+  "Check for updates without downloading them.": "Güncellemeleri indirmeden denetle.",
+  "Freehand $1 downloaded": "Freehand $1 indirildi",
+  "Freehand $1 is available": "Freehand $1 kullanıma hazır",
+  "Install and restart": "Yükle ve yeniden başlat",
+  "Automatic updates are on. Freehand may save your work and restart, even in the background.":
+    "Otomatik güncellemeler açık. Freehand arka planda bile çalışmanızı kaydedip yeniden başlayabilir.",
+  "Restarts after saving your work. In the foreground you have 30 seconds to postpone.":
+    "Çalışmanız kaydedildikten sonra yeniden başlar. Ön plandayken ertelemek için 30 saniyeniz vardır.",
+  "Only check when I ask.": "Yalnızca istediğimde denetle.",
+  "Freehand $1 will restart in $2 s": "Freehand $1 için $2 sn sonra yeniden başlatılacak",
+  "Later": "Daha sonra",
+  "Waiting for work to finish. Freehand will retry automatically.":
+    "Çalışma bitince Freehand otomatik olarak yeniden deneyecek.",
+  "Close integrated terminals to update without interrupting them.":
+    "Güncellemenin kesintiye yol açmaması için tümleşik terminalleri kapatın.",
+  "Finish editing or save your drafts before restarting.":
+    "Yeniden başlatmadan önce düzenlemeyi bitirin veya taslakları kaydedin.",
+  "Postponed for 6 hours. You can update now.": "6 saat ertelendi. Şimdi de güncelleyebilirsiniz.",
+  "Could not install the update. Try again later.": "Güncelleme yüklenemedi. Daha sonra yeniden deneyin.",
   "Automatic updates": "Otomatik güncellemeler",
   "Available": "Kullanılabilir",
   "Available models": "Kullanılabilir modeller",
@@ -302,6 +325,8 @@ export default {
   "Close terminal…": "Terminali kapat…",
   "Close the sidebar": "Kenar çubuğunu kapat",
   "Close this terminal": "Bu terminali kapat",
+  "Closing the window hides Freehand in the tray. Quitting also stops the local service.":
+    "Pencereyi kapatınca Freehand sistem tepsisine küçülür. Çıkış yaptığınızda yerel hizmet de durur.",
   "Codex CLI was not installed.": "Codex CLI yüklenmedi.",
   "Collapse queued message": "Kuyruktaki mesajı daralt",
   "Comfortable": "Rahat",
@@ -376,6 +401,8 @@ export default {
   "Copy diagnostics": "Tanılama bilgilerini kopyala",
   "Copy image": "Görseli kopyala",
   "Copy its path": "Yolunu kopyala",
+  "Link copied": "Bağlantı kopyalandı",
+  "Copy link address": "Bağlantı adresini kopyala",
   "Copy path": "Yolu kopyala",
   "Copy reply": "Yanıtı kopyala",
   "Copy saved": "Kopya kaydedildi",
@@ -903,8 +930,6 @@ export default {
   "Ollama (local)": "Ollama (yerel)",
   "On": "Açık",
   "On $1": "$1 dalında",
-  "One loop, one bash tool, and a transcript the model edits itself.":
-    "Tek bir döngü, tek bir bash aracı ve modelin kendi düzenlediği bir sohbet dökümü.",
   "Only archived sessions": "Yalnızca arşivlenmiş oturumlar",
   "Only chosen": "Yalnızca seçilenler",
   "Only the $1 turned on below. The service is not asked.":
@@ -1021,6 +1046,7 @@ export default {
   "Quick switcher": "Hızlı geçiş",
   "Quick switcher results": "Hızlı geçiş sonuçları",
   "Quiet": "Sessiz",
+  "Quit Freehand completely": "Freehand’i tamamen kapat",
   "Ran $1 command": "$1 komut çalıştırıldı",
   "Ran $1 commands": "$1 komut çalıştırıldı",
   "Read only · $1": "Salt okunur · $1",
@@ -1370,6 +1396,7 @@ export default {
     "Tema, yazı tipi ve aralık. Tema tüm pencerelere uygulanır.",
   "There is no session yet": "Henüz oturum yok",
   "Thinking": "Düşünüyor",
+  "Thinking (status)": "Düşünüyor",
   "This browser cannot show notifications.": "Bu tarayıcı bildirim gösteremiyor.",
   "This connection lists no models.": "Bu bağlantıda hiç model listelenmiyor.",
   "This conversation and new ones": "Bu sohbet ve yeni sohbetler",
@@ -1547,6 +1574,7 @@ export default {
   "Wrap diff lines": "Fark görünümünde satırları kaydır",
   "Wrap long lines": "Uzun satırları kaydır",
   "Write a skill": "Beceri yaz",
+  "Writing": "Yazıyor",
   "Writing a reply": "Yanıt yazılıyor",
   "Yes, I trust this folder": "Evet, bu klasöre güveniyorum",
   "Yesterday": "Dün",
@@ -1682,7 +1710,11 @@ export default {
   "Not a text file": "Metin dosyası değil",
   "Could not read this file": "Bu dosya okunamadı",
   "This image could not be read back": "Bu görsel geri okunamadı",
-  "take back": "geri al",
+  "Up next": "Sıradaki",
+  "Show less": "Daha az göster",
+  "Collapse": "Daralt",
+  "Take back": "Geri al",
+  "$1 more": "$1 tane daha",
   "Back to the question, before the model reads it": "Model okumadan önce soruya dön",
   "Back into the input, before the model reads it": "Model okumadan önce giriş alanına geri al",
   "Write a command after ! to run it in your shell (!! keeps its output from the model).":

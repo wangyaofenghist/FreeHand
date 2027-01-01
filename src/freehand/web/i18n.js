@@ -63,6 +63,7 @@
     "$1 must be a JSON object.": "$1 必须是 JSON 对象。",
     "$1 of $2": "$1 / $2",
     "$1 of interface data · $2 terminals": "界面数据 $1 · $2 个终端",
+    "$1 questions": "$1 个问题",
     "$1 questions for you": "$1 个问题等你回答",
     "$1 removed": "已移除 $1",
     ["$1 reports what is left of a plan only through the $2, which is not installed on this computer. "
@@ -84,6 +85,7 @@
     "(next turn)": "（下一轮）",
     "(no title)": "（无标题）",
     "/ commands · @ files · ! your own shell": "/ 命令 · @ 文件 · ! 你自己的 shell",
+    "1 question": "1 个问题",
     "1 question for you": "1 个问题等你回答",
     "7 days": "7 天",
     "A blank page? The server may refuse to be framed: open it in your browser.": "页面空白？服务器可能禁止嵌入，请在浏览器中打开。",
@@ -199,6 +201,24 @@
     "Automatic compaction": "自动压缩",
     ["Automatic prefers ChatGPT on OpenAI's own endpoint. Use API key for compatible services, or no "
       + "authentication for a local server."]: "自动模式在 OpenAI 官方接口优先使用 ChatGPT 登录；兼容服务选择 API 密钥，本地服务可选择无需认证。",
+    "Notify only": "仅提醒",
+    "Install on quit": "退出时安装",
+    "Check for updates without downloading them.": "只检查更新，不自动下载。",
+    "Freehand $1 downloaded": "已下载 Freehand $1",
+    "Freehand $1 is available": "Freehand $1 可用",
+    "Install and restart": "安装并重启",
+    "Automatic updates are on. Freehand may save your work and restart, even in the background.":
+      "已开启自动更新。即使在后台，Freehand 也可能保存工作后自动重启。",
+    "Restarts after saving your work. In the foreground you have 30 seconds to postpone.":
+      "保存工作后自动重启。窗口在前台时，你有 30 秒可以选择稍后。",
+    "Only check when I ask.": "只在你手动检查时查询更新。",
+    "Freehand $1 will restart in $2 s": "Freehand 将在 $2 秒后重启并更新到 $1",
+    "Later": "稍后",
+    "Waiting for work to finish. Freehand will retry automatically.": "正在等待任务完成，完成后会自动重试。",
+    "Close integrated terminals to update without interrupting them.": "为避免中断命令，请先关闭集成终端。",
+    "Finish editing or save your drafts before restarting.": "请先完成编辑或保存草稿，再重启。",
+    "Postponed for 6 hours. You can update now.": "已推迟 6 小时，也可以立即更新。",
+    "Could not install the update. Try again later.": "安装失败，请稍后重试。",
     "Automatic updates": "自动更新",
     "Available": "可用",
     "Available models": "可用模型",
@@ -262,6 +282,8 @@
     "Close terminal…": "关闭终端…",
     "Close the sidebar": "关闭侧栏",
     "Close this terminal": "关闭此终端",
+    "Closing the window hides Freehand in the tray. Quitting also stops the local service.":
+      "关闭窗口后，Freehand 仍在托盘运行。完全退出会停止本机服务。",
     "Codex CLI was not installed.": "Codex CLI 未能安装。",
     "Collapse queued message": "收起排队消息",
     "Comfortable": "舒适",
@@ -331,6 +353,8 @@
     "Copy diagnostics": "复制诊断信息",
     "Copy image": "复制图片",
     "Copy its path": "复制路径",
+    "Link copied": "链接已复制",
+    "Copy link address": "复制链接地址",
     "Copy path": "复制路径",
     "Copy reply": "复制回复",
     "Copy saved": "副本已保存",
@@ -780,7 +804,6 @@
     "Ollama (local)": "Ollama（本地）",
     "On": "开启",
     "On $1": "已切换到 $1",
-    "One loop, one bash tool, and a transcript the model edits itself.": "一个循环，一个 bash 工具，一份模型自己编辑的记录。",
     "Only archived sessions": "只有已归档的会话",
     "Only chosen": "只显示选中的",
     "Only the $1 turned on below. The service is not asked.": "只有下面打开的 $1 个，不再询问服务。",
@@ -892,6 +915,7 @@
     "Quick switcher": "快速切换",
     "Quick switcher results": "快速切换结果",
     "Quiet": "静默",
+    "Quit Freehand completely": "完全退出 Freehand",
     "Ran $1 command": "运行了 $1 条命令",
     "Ran $1 commands": "运行了 $1 条命令",
     "Read only · $1": "只读 · $1",
@@ -1190,6 +1214,7 @@
     "Theme, type and spacing. The theme follows you to every window.": "主题、文字与间距。主题会同步到每个窗口。",
     "There is no session yet": "还没有会话",
     "Thinking": "思考强度",
+    "Thinking (status)": "思考中",
     "This browser cannot show notifications.": "这个浏览器无法显示通知。",
     "This connection lists no models.": "该连接没有提供模型列表。",
     "This conversation and new ones": "当前会话及新会话",
@@ -1334,6 +1359,7 @@
     "Wrap diff lines": "差异自动换行",
     "Wrap long lines": "长行换行",
     "Write a skill": "编写技能",
+    "Writing": "正在回复",
     "Writing a reply": "正在写回复",
     "Yes, I trust this folder": "是，我信任这个文件夹",
     "Yesterday": "昨天",
@@ -1457,7 +1483,11 @@
     "Not a text file": "不是文本文件",
     "Could not read this file": "无法读取此文件",
     "This image could not be read back": "无法重新读取此图片",
-    "take back": "撤回",
+    "Up next": "下一条",
+    "Show less": "收起",
+    "Collapse": "收起",
+    "Take back": "撤回",
+    "$1 more": "还有 $1 条",
     "Back to the question, before the model reads it": "在模型读取前返回问题",
     "Back into the input, before the model reads it": "在模型读取前撤回到输入框",
     "Write a command after ! to run it in your shell (!! keeps its output from the model).":
@@ -1768,7 +1798,9 @@
     const saved = originals.get(node);
     const previous = saved?.[key];
     const source = previous?.value === current ? previous.source : current;
-    const value = source === null ? null : translate(source);
+    // The settings label “Thinking” names an effort level; the same word in a live row names an action.
+    const value = messages && source === "Thinking" && node.parentElement?.classList.contains("shimmer")
+      ? messages["Thinking (status)"] : source === null ? null : translate(source);
     if (source !== value) {
       if (!saved) originals.set(node, {});
       originals.get(node)[key] = { source, value };
@@ -1780,9 +1812,10 @@
   // the conversation itself is never translated, only the chrome around it (the welcome page, the folded work's
   // summaries, the footers of replies)
   const excluded = "#log .say,#log .you,#log .step:not(.asked),code,pre,.math,textarea:not(#input),"
+    + ".queue-preview,.queue-body,"
     + ".file-name,.commit-row,.palette-option,#title,.terminal-screen,.d-body,.diagnostic,.model-status,"
     + "#next-question-text,.raw,.receipt .said:not(.builtin)";
-  const roots = ".code-tools,#side,#head,#drawer,#dialog,dialog,.pop,#findbar,#dock,#notice,#toasts,.termdock,"
+  const roots = ".web-ref,.code-tools,#side,#head,#drawer,#dialog,dialog,.pop,#findbar,#dock,#notice,#toasts,.termdock,"
     + "#log .welcome,#log details.work > summary,#log .turn > summary,#log .step.asked > summary,"
     + "#log .retry-status,"
     + "#log .note,#log .asked-skipped,"
@@ -1800,7 +1833,7 @@
         localize(node, "text", node.nodeValue);
       }
       for (const node of root.querySelectorAll("[placeholder],[aria-label],[title]")) {
-        if (node.closest(excluded) && !node.closest(".code-tools")) continue;
+        if (node.closest(excluded) && !node.closest(".code-tools,.web-copy")) continue;
         for (const key of ["placeholder", "aria-label", "title"]) {
           if (key === "title" && node.matches("#sessions .row, .proj-head")) continue;
           localize(node, key, node.getAttribute(key));

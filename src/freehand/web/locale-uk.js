@@ -63,6 +63,7 @@ export default {
   "$1 must be a JSON object.": "$1 має бути об’єктом JSON.",
   "$1 of $2": "$1 з $2",
   "$1 of interface data · $2 terminals": "Дані інтерфейсу: $1 · терміналів: $2",
+  "$1 questions": "Запитань: $1",
   "$1 questions for you": "Запитань до вас: $1",
   "$1 removed": "$1 прибрано",
   ["$1 reports what is left of a plan only through the $2, which is not installed on this "
@@ -86,6 +87,7 @@ export default {
   "(next turn)": "(наступний хід)",
   "(no title)": "(без назви)",
   "/ commands · @ files · ! your own shell": "/ команди · @ файли · ! власна командна оболонка",
+  "1 question": "1 запитання",
   "1 question for you": "До вас 1 запитання",
   "7 days": "7 днів",
   "A blank page? The server may refuse to be framed: open it in your browser.":
@@ -230,6 +232,27 @@ export default {
       + "authentication for a local server."]:
     "В автоматичному режимі для власної кінцевої точки OpenAI перевага надається ChatGPT. Для "
       + "сумісних сервісів використовуйте ключ API, а для локального сервера можна вимкнути автентифікацію.",
+  "Notify only": "Лише сповіщати",
+  "Install on quit": "Установити під час виходу",
+  "Check for updates without downloading them.": "Перевіряти оновлення без завантаження.",
+  "Freehand $1 downloaded": "Freehand $1 завантажено",
+  "Freehand $1 is available": "Доступна версія Freehand $1",
+  "Install and restart": "Установити й перезапустити",
+  "Automatic updates are on. Freehand may save your work and restart, even in the background.":
+    "Автооновлення ввімкнено. Freehand може зберегти вашу роботу й перезапуститися навіть у фоновому режимі.",
+  "Restarts after saving your work. In the foreground you have 30 seconds to postpone.":
+    "Перезапуск після збереження роботи. В активному вікні є 30 секунд, щоб відкласти його.",
+  "Only check when I ask.": "Перевіряти лише за запитом.",
+  "Freehand $1 will restart in $2 s": "Перезапуск для встановлення Freehand $1 через $2 с",
+  "Later": "Пізніше",
+  "Waiting for work to finish. Freehand will retry automatically.":
+    "Freehand повторить спробу після завершення роботи.",
+  "Close integrated terminals to update without interrupting them.":
+    "Закрийте вбудовані термінали, щоб не перервати їх оновленням.",
+  "Finish editing or save your drafts before restarting.":
+    "Завершіть редагування або збережіть чернетки перед перезапуском.",
+  "Postponed for 6 hours. You can update now.": "Відкладено на 6 годин. Можна оновити зараз.",
+  "Could not install the update. Try again later.": "Не вдалося встановити оновлення. Спробуйте пізніше.",
   "Automatic updates": "Автоматичні оновлення",
   "Available": "Доступно",
   "Available models": "Доступні моделі",
@@ -302,6 +325,8 @@ export default {
   "Close terminal…": "Закрити термінал…",
   "Close the sidebar": "Закрити бічну панель",
   "Close this terminal": "Закрити цей термінал",
+  "Closing the window hides Freehand in the tray. Quitting also stops the local service.":
+    "Після закриття вікна Freehand згортається в трей. Вихід також зупиняє локальну службу.",
   "Codex CLI was not installed.": "Codex CLI не встановлено.",
   "Collapse queued message": "Згорнути повідомлення в черзі",
   "Comfortable": "Вільно",
@@ -376,6 +401,8 @@ export default {
   "Copy diagnostics": "Копіювати діагностичні дані",
   "Copy image": "Копіювати зображення",
   "Copy its path": "Копіювати шлях",
+  "Link copied": "Посилання скопійовано",
+  "Copy link address": "Копіювати адресу посилання",
   "Copy path": "Копіювати шлях",
   "Copy reply": "Копіювати відповідь",
   "Copy saved": "Копію збережено",
@@ -911,8 +938,6 @@ export default {
   "Ollama (local)": "Ollama (локально)",
   "On": "Увімкнено",
   "On $1": "На гілці $1",
-  "One loop, one bash tool, and a transcript the model edits itself.":
-    "Один цикл, один інструмент bash і журнал розмови, який модель редагує сама.",
   "Only archived sessions": "Лише архівовані сеанси",
   "Only chosen": "Лише вибрані",
   "Only the $1 turned on below. The service is not asked.":
@@ -1030,6 +1055,7 @@ export default {
   "Quick switcher": "Швидкий перехід",
   "Quick switcher results": "Результати в меню швидкого перемикання",
   "Quiet": "Тихий режим",
+  "Quit Freehand completely": "Повністю вийти з Freehand",
   "Ran $1 command": "Виконано команд: $1",
   "Ran $1 commands": "Виконано команд: $1",
   "Read only · $1": "Лише для читання · $1",
@@ -1378,6 +1404,7 @@ export default {
     "Тема, шрифт та інтервали. Тема діє в усіх вікнах.",
   "There is no session yet": "Сеансів іще немає",
   "Thinking": "Міркування",
+  "Thinking (status)": "Думає",
   "This browser cannot show notifications.": "Цей браузер не може показувати сповіщення.",
   "This connection lists no models.": "Для цього підключення немає моделей у списку.",
   "This conversation and new ones": "Ця розмова й нові розмови",
@@ -1555,6 +1582,7 @@ export default {
   "Wrap diff lines": "Переносити рядки в поданні відмінностей",
   "Wrap long lines": "Переносити довгі рядки",
   "Write a skill": "Написати навичку",
+  "Writing": "Пише",
   "Writing a reply": "Підготовка відповіді",
   "Yes, I trust this folder": "Так, я довіряю цій папці",
   "Yesterday": "Учора",
@@ -1692,7 +1720,11 @@ export default {
   "Not a text file": "Це не текстовий файл",
   "Could not read this file": "Не вдалося прочитати цей файл",
   "This image could not be read back": "Не вдалося повторно прочитати це зображення",
-  "take back": "відкликати",
+  "Up next": "Далі",
+  "Show less": "Згорнути",
+  "Collapse": "Згорнути",
+  "Take back": "Відкликати",
+  "$1 more": "Ще $1",
   "Back to the question, before the model reads it": "Повернутися до запитання, поки модель його не прочитала",
   "Back into the input, before the model reads it": "Повернути в поле введення, поки модель не прочитала",
   "Write a command after ! to run it in your shell (!! keeps its output from the model).":
